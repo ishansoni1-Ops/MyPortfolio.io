@@ -126,7 +126,7 @@ function Intro() {
               <div className="headshot-container">
                 <img 
                   src={`${process.env.PUBLIC_URL}/images/headshot.png`}
-                  alt="Aishwarya" 
+                  alt="Ishan Soni" 
                   className="headshot-image"
                 />
               </div>

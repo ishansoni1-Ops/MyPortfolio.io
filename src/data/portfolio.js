@@ -1,15 +1,15 @@
 /* ============================================
-   PORTFOLIO DATA - Aishwarya's Portfolio
+   PORTFOLIO DATA - Ishan Soni's Portfolio
    ============================================ */
 
 // Personal Information
 export const personalInfo = {
-  name: "Aishwarya",
+  name: "Ishan Soni",
   nickname: null,
-  title: "MBA - IIM Kashipur | Product Management & Analytics | Business | Strategy",
+  title: "MBA | Project Management | Product Management & Analytics | Business | Strategy | Marketing ",
   subtitle: "Driving operational excellence and product growth through data-driven insights and cross-functional collaboration.",
-  email: "aishwarya.mba25125@iimkashipur.ac.in",
-  location: "Kashipur, India",
+  email: "ishansoni8445@gmail.com",
+  location: "Bhopal MP",
   resumeLink: "/documents/resume.pdf",
   avatarImage: null,
 };
@@ -18,17 +18,17 @@ export const personalInfo = {
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com/Aishwarya-Bagri",
+    url: "https://github.com/ishansoni1-Ops",
     icon: "github",
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/aishwarya-iim",
+    url: "https://www.linkedin.com/in/ishan-soni-mba",
     icon: "linkedin",
   },
   {
     name: "Email",
-    url: "mailto:aishwarya.mba25125@iimkashipur.ac.in",
+    url: "mailto:ishansoni8445@gmail.com",
     icon: "email",
   },
 ];

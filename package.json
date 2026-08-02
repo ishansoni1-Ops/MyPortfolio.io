@@ -1,8 +1,8 @@
 {
-  "name": "aishwarya-portfolio",
+  "name": "ishan-portfolio",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://Aishwarya-Bagri.github.io/my_portfolio.io",
+  "homepage": "https://ishansoni1-Ops.github.io/MyPortfolio.io",
   "dependencies": {
     "framer-motion": "^10.16.4",
     "react": "^18.2.0",
