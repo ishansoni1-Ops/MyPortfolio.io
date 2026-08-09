@@ -44,7 +44,6 @@ function Intro() {
 
             <motion.h1 className="intro-name" variants={itemVariants}>
               {personalInfo.name}
-              <span className="intro-dot">.</span>
             </motion.h1>
 
             {personalInfo.nickname && (
@@ -122,14 +121,6 @@ function Intro() {
                 </g>
               </svg>
 
-              {/* Headshot Image */}
-              <div className="headshot-container">
-                <img 
-                  src={`${process.env.PUBLIC_URL}/images/headshot.png`}
-                  alt="Ishan Soni" 
-                  className="headshot-image"
-                />
-              </div>
 
               {/* Floating decorative elements (on top) */}
               <div className="floating-element elem-1">

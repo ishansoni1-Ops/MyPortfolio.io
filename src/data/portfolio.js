@@ -6,10 +6,10 @@
 export const personalInfo = {
   name: "Ishan Soni",
   nickname: null,
-  title: "MBA | Project Management | Product Management & Analytics | Business | Strategy | Marketing ",
-  subtitle: "Driving operational excellence and product growth through data-driven insights and cross-functional collaboration.",
+  title: "MBA - Product Management & Project Management",
+  subtitle: "Driving business insights and process efficiency through data analytics and technical problem-solving.",
   email: "ishansoni8445@gmail.com",
-  location: "Bhopal MP",
+  location: "Bhopal, India",
   resumeLink: "/documents/resume.pdf",
   avatarImage: null,
 };
@@ -17,13 +17,8 @@ export const personalInfo = {
 // Social Media Links
 export const socialLinks = [
   {
-    name: "GitHub",
-    url: "https://github.com/ishansoni1-Ops",
-    icon: "github",
-  },
-  {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/ishan-soni-mba",
+    url: "https://www.linkedin.com/in/ishan-soni-mba", // keeping actual linkedin link
     icon: "linkedin",
   },
   {
@@ -37,109 +32,91 @@ export const socialLinks = [
 export const skillCategories = [
   {
     id: 1,
-    title: "Product Strategy & Vision",
+    title: "Product Strategy",
     icon: "target",
     color: "#3b82f6",
     skills: [
-      "Product Roadmapping",
+      "Roadmapping",
       "Market Analysis",
       "Competitive Research",
-      "Go-to-Market Strategy",
+      "GTM Strategy",
       "Monetization Planning"
     ]
   },
   {
     id: 2,
-    title: "Product Execution & Delivery",
-    icon: "puzzle",
-    color: "#3b82f6",
+    title: "Execution & Delivery",
+    icon: "code",
+    color: "#10b981",
     skills: [
       "PRD Writing",
       "User Story Mapping",
       "A/B Testing",
-      "Agile Development",
+      "Agile",
       "Release Management"
     ]
   },
   {
     id: 3,
-    title: "User Research & Analytics",
+    title: "Research & Analytics",
     icon: "chart",
-    color: "#3b82f6",
+    color: "#f59e0b",
     skills: [
       "User Interviews",
       "Data Analysis",
       "Metrics Definition",
       "Usability Testing",
-      "Customer Journey Mapping"
+      "Journey Mapping"
     ]
   },
   {
     id: 4,
-    title: "Technical Skills",
-    icon: "code",
-    color: "#3b82f6",
+    title: "Technical Tools",
+    icon: "puzzle",
+    color: "#8b5cf6",
     skills: [
-      "Python",
-      "R",
       "SQL",
       "Excel",
-      "PowerBI",
-      "Data Analysis"
+      "Power BI",
+      "JIRA",
+      "Tableau"
     ]
   }
 ];
 
-// Projects (PDF/PPT Documents) - Thumbnails auto-generated from first page
+// Projects (Updated with custom projects)
 export const projects = [
   {
     id: 1,
-    name: "Data Analytics Report on Intelligent Multi-Order Batching",
-    description: "• Problem: Peak hour demand hits 1,034 orders/hr, creating bottlenecks and a high Cost Per Delivery of ₹108.20.\n• Solution: Simulated a 'Naive Greedy' batching algorithm on historical data to group spatially compatible orders.\n• Impact: Validated an 11.3% reduction in delivery costs (to ₹96.01) and saved 926 fleet trips during stress tests.",
-    pdfUrl: "/documents/data-analytics-batching.pdf",
+    name: "Blinkit: Predictive Inventory & Scheduled Delivery",
+    description: "Conceptualized 'Project Infinity,' predicting staple replenishment cycles to schedule morning deliveries, capturing lost sales and increasing order values.",
+    link: "#",
     type: "pdf",
-    tags: ["Data Analytics", "Logistics Optimization", "Unit Economics", "Zomato"],
+    pdfUrl: "/documents/blinkit-inventory.pdf",
+    tags: ["Product Strategy", "User Journey", "UX Design"],
     color: "#06b6d4",
     featured: true,
   },
   {
     id: 2,
-    name: "Blinkit Predictive Inventory & Auto-Replenishment",
-    description: "• Problem: Users frequently run out of daily staples, leading to churn and expensive single-item rush deliveries.\n• Solution: Designed 'The Infinite Fridge,' a feature triggering auto-replenishment notifications based on consumption velocity.\n• Impact: Projected to reduce user stockouts by 40% and increase Average Order Value by 15% via scheduled batching.",
-    pdfUrl: "/documents/blinkit-inventory.pdf",
+    name: "Jio in Africa: Market Entry & Expansion Strategy",
+    description: "Formulated a low-cost, high-volume market entry strategy bundling affordable connectivity with digital services across key African nations.",
+    link: "#",
     type: "pdf",
-    tags: ["ML", "Inventory", "Quick Commerce", "Blinkit"],
-    color: "#f7b500",
+    pdfUrl: "/documents/gtm-jio-africa.pdf",
+    tags: ["GTM Strategy", "Market Entry", "Telecom"],
+    color: "#f59e0b",
     featured: true,
   },
   {
     id: 3,
-    name: "Zomato Intelligent Multi-Order Batching",
-    description: "• Problem: Inefficient 'One Order = One Driver' routing creates high 'dead miles' and drags down unit economics.\n• Solution: Proposed a 'Multi-Pick, Multi-Drop' batching engine with strict 7-minute freshness guardrails.\n• Impact: Strategy designed to increase Rider Utilization and boost the Batch Rate to 25% without compromising NPS.",
-    pdfUrl: "/documents/zomato-batching.pdf",
+    name: "EchoFi in Nepal: Go-To-Market Strategy",
+    description: "Developed a digital-first launch strategy for consumer audio products in Nepal, prioritizing ambassador programs and penetration pricing.",
+    link: "#",
     type: "pdf",
-    tags: ["PRD", "Logistics", "Optimization", "Zomato"],
-    color: "#e23744",
-    featured: true,
-  },
-  {
-    id: 4,
-    name: "GTM Strategy for Electronics Brand in Nepal",
-    description: "• Problem: A lack of quality, affordable mid-range TWS audio products for Nepal's digitally active youth demographic.\n• Solution: Developed a digital-first launch strategy for 'SonicPods' leveraging campus ambassadors and influencer marketing.\n• Impact: Launch plan targeted 100k digital reach in 30 days and 500+ initial conversions via penetration pricing.",
     pdfUrl: "/documents/gtm-nepal.pdf",
-    type: "pdf",
-    tags: ["Strategy", "Market Entry", "Electronics"],
-    color: "#667eea",
-    featured: true,
-  },
-  {
-    id: 5,
-    name: "GTM Strategy for JIO Expansion in Africa",
-    description: "• Problem: Africa has low internet penetration (38%) but a massive youth population needing affordable data.\n• Solution: Formulated a low-cost entry strategy ($2.50 ARPU) bundling connectivity with fintech and education ecosystems.\n• Impact: Defined a strategic roadmap to acquire 30 million subscribers in 3 years across Nigeria, Kenya, and South Africa.",
-    pdfUrl: "/documents/gtm-jio-africa.pdf",
-    type: "pdf",
-    tags: ["Strategy", "Telecom", "Africa"],
-    color: "#0a3d91",
+    tags: ["GTM Strategy", "Marketing Strategy", "Consumer Electronics"],
+    color: "#8b5cf6",
     featured: true,
   },
 ];
@@ -147,44 +124,31 @@ export const projects = [
 // Experience
 export const experiences = [
   {
-    id: "internshala-ops",
-    company: "Internshala",
-    role: "Associate - Product Operations",
-    date: "Apr 2024 – Jun 2025",
-    themeColor: "#00a5ec",
-    logo: "/logos/internshala.png",
-    description: "Managed end-to-end business operations and program delivery, streamlining workflows to drive process efficiency.",
+    id: "delhivery",
+    company: "Delhivery Ltd.",
+    role: "Assistant Team Leader",
+    date: "May 2025 – Oct 2025",
+    themeColor: "#3b82f6",
+    logo: "/assets/images/delhivery-logo.png",
+    description: "Led day-to-day team operations and automated reporting workflows.",
     highlights: [
-      "Designed and developed 10+ interactive dashboards to track program performance metrics, user engagement, and operational KPIs",
-      "Mentored a team of three interns to drive measurable gains in process efficiency and shorten cycle times",
-      "Enhanced customer retention by conducting process diagnostics and implementing targeted PLM improvements, maintaining a sustained NPS of 4.5/5"
+      "Led day-to-day team operations: Managed rigorous data validation and quality checks, ensuring 100% precise completion of operational reports within strict daily deadlines.",
+      "Automated reporting workflows: Leveraged Advanced MS Excel and Power BI to eliminate manual tracking, dramatically improving real-time data visibility and team productivity.",
+      "Drove cross-functional process improvements: Collaborated with internal departments to resolve workflow bottlenecks, resulting in a 10% increase in overall customer satisfaction."
     ]
   },
   {
-    id: "internshala-sales",
-    company: "Internshala",
-    role: "Associate - Sales",
-    date: "Jul 2023 – Mar 2024",
-    themeColor: "#0088cc",
-    logo: "/logos/internshala.png",
-    description: "Led sales initiatives and collected consumer insights to influence product improvements and revenue growth.",
+    id: "buzzart",
+    company: "Buzzart Software",
+    role: "Project Coordinator",
+    date: "Sep 2022 – Apr 2025",
+    themeColor: "#e11d48",
+    logo: "/assets/images/buzzart-logo.jpeg",
+    description: "Managed end-to-end client operations and Agile deliverables.",
     highlights: [
-      "Conducted cold calls and created pitch decks, improving conversion ratios and leading to ₹45 lakhs in revenue",
-      "Collected consumer insights through discovery calls to identify customer needs and product gaps, directly influencing product improvements",
-      "Utilized user feedback and performance data to enhance personalized multichannel outreach"
-    ]
-  },
-  {
-    id: "webnnel",
-    company: "Webnnel",
-    role: "Creative Content Intern",
-    date: "Apr 2021 – May 2021",
-    themeColor: "#6366f1",
-    logo: "/logos/webnnel.png",
-    description: "Managed storytelling and campaign strategy to increase user engagement and ROI for the brand's digital presence.",
-    highlights: [
-      "Created short-form content focused on brand-driven narratives, contributing to an increase in user engagement rate",
-      "Developed creative Instagram captions that boosted interaction by 7% while reinforcing a consistent brand voice"
+      "Managed end-to-end client operations: Executed US client projects using JIRA for task tracking, achieving zero delays and full compliance with standard operating procedures (SOPs).",
+      "Spearheaded client communication: Acted as the primary liaison for ticket resolutions and quality assurance, maintaining high accuracy and a positive client experience.",
+      "Streamlined Agile/Waterfall deliverables: Directed fast-paced project documentation and secured confidential data, seamlessly covering associate tasks to prevent workflow disruptions."
     ]
   }
 ];
@@ -192,25 +156,25 @@ export const experiences = [
 // Education
 export const education = [
   {
-    id: "iim-kashipur",
-    university: "IIM Kashipur",
-    degree: "MBA",
-    logo: "/logos/iim-kashipur.png",
-    date: "2025 - 2027",
-    description: "Pursuing MBA with focus on Product Management and Business Strategy.",
+    id: "sage",
+    university: "SAGE University",
+    degree: "MBA (Information Technology)",
+    logo: "/assets/images/sage-logo.png",
+    date: "2025 – 2027",
+    description: "Information Technology management and analytics focus.",
     highlights: [
-      "Score: 80.0%"
+      "Pursuing (Information Technology specialization)"
     ]
   },
   {
-    id: "du-bsc",
-    university: "University of Delhi",
-    degree: "Bachelor of Science",
-    logo: "/logos/du.png",
-    date: "2020 - 2023",
-    description: "Completed undergraduate studies with strong academic performance.",
+    id: "sirt",
+    university: "Sagar Institute of Research & Technology (SIRT)",
+    degree: "B.Tech (Electronics & Communication Engineering)",
+    logo: "/assets/images/sirt-logo.jpg",
+    date: "2018 – 2022",
+    description: "Electronics & Communication Engineering foundations.",
     highlights: [
-      "Score: 81.2%"
+      "Graduated with Electronics & Communication specialization"
     ]
   }
 ];
@@ -229,3 +193,4 @@ export const resumeLink = "/documents/resume.pdf";
 
 // Footer
 export const footerText = "Designed & Built with ❤️";
+

@@ -1,35 +1,80 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaFilePdf, FaExpand, FaChevronDown, FaChevronUp, FaExternalLinkAlt } from 'react-icons/fa';
+import { 
+  FaFilePdf, 
+  FaExpand, 
+  FaChevronDown, 
+  FaChevronUp, 
+  FaExternalLinkAlt, 
+  FaDatabase, 
+  FaFileExcel, 
+  FaChartBar, 
+  FaLaptopCode, 
+  FaLink 
+} from 'react-icons/fa';
 import { projects } from '../../data/portfolio';
 import { useTheme } from '../../theme/ThemeContext';
-import PDFThumbnail from './PDFThumbnail';
 import HeroProject from './HeroProject';
+// eslint-disable-next-line no-unused-vars
+import PDFThumbnail from './PDFThumbnail';
 import './Projects.css';
 
 // Lazy load PDF Viewer component - only loads when user clicks
+// eslint-disable-next-line no-unused-vars
 const PDFViewerModal = lazy(() => import('./PDFViewerModal'));
 
-// Helper to format description with bold labels
+// Helper to format description
 const formatDescriptionWithBold = (desc) => {
   return desc.split('\n').map((line, i) => {
-    // Bold the labels: Problem, Solution, Impact
-    let formattedLine = line
-      .replace(/^(•\s*)(Problem:)/i, '$1<strong>$2</strong>')
-      .replace(/^(•\s*)(Solution:)/i, '$1<strong>$2</strong>')
-      .replace(/^(•\s*)(Impact:)/i, '$1<strong>$2</strong>');
-    
     return (
       <span key={i} className="desc-line">
-        <span dangerouslySetInnerHTML={{ __html: formattedLine }} />
+        <span>{line}</span>
         {i < desc.split('\n').length - 1 && <br />}
       </span>
     );
   });
 };
 
+// Helper function to darken/lighten colors
+function adjustColor(color, amount) {
+  const clamp = (val) => Math.min(255, Math.max(0, val));
+  let hex = color.replace('#', '');
+  if (hex.length === 3) {
+    hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+  }
+  let r = parseInt(hex.substring(0, 2), 16) || 0;
+  let g = parseInt(hex.substring(2, 4), 16) || 0;
+  let b = parseInt(hex.substring(4, 6), 16) || 0;
+  r = clamp(r + amount);
+  g = clamp(g + amount);
+  b = clamp(b + amount);
+  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+}
+
 // Project Card Component - Full description display
 function ProjectCard({ project, projectColor, onOpenViewer }) {
+  const isPdf = project.type === 'pdf' || !!project.pdfUrl;
+
+  const handleCardClick = () => {
+    if (isPdf) {
+      onOpenViewer(project);
+    } else if (project.link && project.link !== '#') {
+      window.open(project.link, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const getProjectIcon = () => {
+    const tagsLower = (project.tags || []).map(t => t.toLowerCase());
+    if (tagsLower.includes('sql') || tagsLower.includes('database')) {
+      return <FaDatabase className="placeholder-icon" />;
+    } else if (tagsLower.includes('excel') || tagsLower.includes('spreadsheet')) {
+      return <FaFileExcel className="placeholder-icon" />;
+    } else if (tagsLower.includes('power bi') || tagsLower.includes('powerbi') || tagsLower.includes('data analytics') || tagsLower.includes('analytics')) {
+      return <FaChartBar className="placeholder-icon" />;
+    }
+    return <FaLaptopCode className="placeholder-icon" />;
+  };
+
   return (
     <motion.div
       className="project-card"
@@ -37,46 +82,65 @@ function ProjectCard({ project, projectColor, onOpenViewer }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
       whileHover={{ y: -8 }}
+      onClick={handleCardClick}
     >
-      {/* Thumbnail - Auto-generated from PDF first page */}
-      <div className="project-thumbnail" onClick={() => onOpenViewer(project)}>
-        <PDFThumbnail 
-          pdfUrl={`${process.env.PUBLIC_URL}${project.pdfUrl}`}
-          projectColor={projectColor}
-          projectName={project.name}
-        />
-        
-        {/* Hover Overlay */}
-        <div className="thumbnail-overlay">
-          <div className="overlay-content">
-            <FaExpand className="expand-icon" />
-            <span>View Document</span>
-          </div>
-        </div>
+      {/* Thumbnail */}
+      <div className="project-thumbnail">
+        {isPdf ? (
+          <>
+            <PDFThumbnail 
+              pdfUrl={`${process.env.PUBLIC_URL}${project.pdfUrl}`}
+              projectColor={projectColor}
+              projectName={project.name}
+            />
+            
+            {/* Hover Overlay */}
+            <div className="thumbnail-overlay">
+              <div className="overlay-content">
+                <FaExpand className="expand-icon" />
+                <span>View Document</span>
+              </div>
+            </div>
 
-        {/* PDF Badge */}
-        <div className="pdf-badge" style={{ backgroundColor: projectColor }}>
-          <FaFilePdf /> PDF
-        </div>
+            {/* PDF Badge */}
+            <div className="pdf-badge" style={{ backgroundColor: projectColor }}>
+              <FaFilePdf /> PDF
+            </div>
 
-        {/* Quick Actions */}
-        <div className="quick-actions">
-          <a
-            href={`${process.env.PUBLIC_URL}${project.pdfUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="quick-btn"
-            title="Open in new tab"
-            onClick={(e) => e.stopPropagation()}
+            {/* Quick Actions */}
+            <div className="quick-actions">
+              <a
+                href={`${process.env.PUBLIC_URL}${project.pdfUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quick-btn"
+                title="Open in new tab"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <FaExternalLinkAlt />
+              </a>
+            </div>
+          </>
+        ) : (
+          <div 
+            className="thumbnail-placeholder"
+            style={{ 
+              background: `linear-gradient(135deg, ${projectColor} 0%, ${adjustColor(projectColor, -40)} 100%)`
+            }}
           >
-            <FaExternalLinkAlt />
-          </a>
-        </div>
+            {getProjectIcon()}
+            {project.link && project.link !== '#' && (
+              <div className="pdf-badge" style={{ backgroundColor: 'rgba(0, 0, 0, 0.4)' }}>
+                <FaLink /> Link
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Project Content */}
       <div className="project-content">
-        <h3 className="project-name" onClick={() => onOpenViewer(project)}>{project.name}</h3>
+        <h3 className="project-name">{project.name}</h3>
         
         {/* Full Description */}
         <div className="project-description">
@@ -116,15 +180,9 @@ function Projects() {
     theme.gradientEnd,
   ];
 
-  // Filter out hero project PDFs from regular grid (optional - remove if you want them shown)
-  const regularProjects = projects.filter(p => 
-    p.pdfUrl !== '/documents/zomato-batching.pdf' && 
-    p.pdfUrl !== '/documents/data-analytics-batching.pdf'
-  );
-
   const INITIAL_DISPLAY_COUNT = 3;
-  const hasMoreProjects = regularProjects.length > INITIAL_DISPLAY_COUNT;
-  const displayedProjects = showAll ? regularProjects : regularProjects.slice(0, INITIAL_DISPLAY_COUNT);
+  const hasMoreProjects = projects.length > INITIAL_DISPLAY_COUNT;
+  const displayedProjects = showAll ? projects : projects.slice(0, INITIAL_DISPLAY_COUNT);
 
   const openViewer = (project) => {
     setSelectedProject(project);
@@ -151,24 +209,15 @@ function Projects() {
             My <span className="text-gradient">Projects</span>
           </h2>
           <p className="section-subtitle">
-            Strategic case studies and research documents showcasing data-driven insights and business solutions.
+            Core projects showcasing analytics dashboards, database design, and business intelligence.
           </p>
         </motion.div>
 
-        {/* Hero Project Section */}
+        {/* Hero Project */}
         <HeroProject />
 
-        {/* Other Projects Header */}
-        {regularProjects.length > 0 && (
-          <motion.h3 
-            className="other-projects-title"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            Other Projects
-          </motion.h3>
-        )}
+        {/* Other Projects Title */}
+        <h3 className="other-projects-title">Other Projects & Case Studies</h3>
 
         {/* Projects Grid */}
         <div className="projects-grid">
@@ -204,7 +253,7 @@ function Projects() {
                 </>
               ) : (
                 <>
-                  View More ({regularProjects.length - INITIAL_DISPLAY_COUNT} more) <FaChevronDown />
+                  View More ({projects.length - INITIAL_DISPLAY_COUNT} more) <FaChevronDown />
                 </>
               )}
             </button>

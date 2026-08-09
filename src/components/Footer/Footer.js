@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaHeart } from 'react-icons/fa';
+import { FaLinkedin, FaTwitter, FaHeart, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { personalInfo, socialLinks, footerText } from '../../data/portfolio';
 import './Footer.css';
 
@@ -42,11 +42,21 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Social Links */}
+          {/* Social Links & Contact */}
           <div className="footer-social">
-            <h4>Connect</h4>
+            <h4>Connect & Contact</h4>
+            <div className="footer-contact-details" style={{ marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FaPhone style={{ color: 'var(--primary)' }} />
+                <span>+91 6264668502</span>
+              </span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FaEnvelope style={{ color: 'var(--primary)' }} />
+                <a href="mailto:ishansoni8445@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>ishansoni8445@gmail.com</a>
+              </span>
+            </div>
             <div className="social-icons">
-              {socialLinks.slice(0, 4).map((link) => (
+              {socialLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.url}
@@ -55,8 +65,8 @@ function Footer() {
                   className="social-icon"
                   title={link.name}
                 >
-                  {link.icon === 'github' && <FaGithub />}
                   {link.icon === 'linkedin' && <FaLinkedin />}
+                  {link.icon === 'email' && <FaEnvelope />}
                   {link.icon === 'twitter' && <FaTwitter />}
                 </a>
               ))}

@@ -56,8 +56,33 @@ function Experience() {
 
               {/* Floating Logo */}
               <div className="logo-wrapper">
-                <div className="logo-circle">
-                  <img src={`${process.env.PUBLIC_URL}${exp.logo}`} alt={exp.company} />
+                <div className="logo-circle" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  {exp.logo ? (
+                    <img 
+                      src={`${process.env.PUBLIC_URL}${exp.logo}`} 
+                      alt={exp.company} 
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div 
+                    className="logo-fallback" 
+                    style={{ 
+                      display: exp.logo ? 'none' : 'flex', 
+                      width: '100%', 
+                      height: '100%', 
+                      alignItems: 'center', 
+                      justifyContent: 'center', 
+                      background: `linear-gradient(135deg, ${exp.themeColor} 0%, #1f2937 100%)`, 
+                      color: '#ffffff', 
+                      fontWeight: 'bold', 
+                      fontSize: '1.2rem' 
+                    }}
+                  >
+                    {exp.company[0]}
+                  </div>
                 </div>
               </div>
 

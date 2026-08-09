@@ -63,8 +63,33 @@ function Education() {
               variants={itemVariants}
             >
               {/* Logo */}
-              <div className="edu-logo">
-                <img src={`${process.env.PUBLIC_URL}${edu.logo}`} alt={edu.university} />
+              <div className="edu-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                {edu.logo ? (
+                  <img 
+                    src={`${process.env.PUBLIC_URL}${edu.logo}`} 
+                    alt={edu.university} 
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
+                  />
+                ) : null}
+                <div 
+                  className="edu-logo-fallback" 
+                  style={{ 
+                    display: edu.logo ? 'none' : 'flex', 
+                    width: '100%', 
+                    height: '100%', 
+                    alignItems: 'center', 
+                    justifyContent: 'center', 
+                    background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)', 
+                    color: '#ffffff', 
+                    fontWeight: 'bold', 
+                    fontSize: '1.2rem' 
+                  }}
+                >
+                  {edu.university.split(' ').map(w => w[0]).join('').substring(0, 3)}
+                </div>
               </div>
 
               {/* Content */}
